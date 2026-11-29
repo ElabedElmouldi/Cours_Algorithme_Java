@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>5. Traitements conditionnels</title><link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#145d7b"></head><body><header><h1>☕ Cours Java POO</h1></header><nav><a href="index.html">Accueil</a><a href="module-1.html">Module 1 · Fondamentaux</a><a href="module-2.html">Module 2 · POO</a><a href="simulateurs.html">Simulateurs</a><a href="quiz.html">Quiz</a><a href="organigrammes.html">Organigrammes</a><a href="uml.html">UML</a><a href="exercices.html">Exercices</a><a href="projets.html">Projets</a><a href="examens.html">Examens</a><a href="ressources.html">Ressources</a><a href="espace-etudiant.html">Mon espace</a></nav><main><section id="cond"><h2>5. Traitements conditionnels</h2><p>Une structure conditionnelle exécute un bloc selon qu'une condition est vraie ou fausse.</p><h3>Cours</h3><ul><li><code>if (cond) { ... }</code> : exécute le bloc si la condition est vraie.</li><li><code>if ... else</code> : deux branches. <code>else if</code> : plusieurs cas exclusifs.</li><li><code>switch</code> : choix selon une valeur (int, char, String, enum). Chaque cas se termine par <code>break</code> ; <code>default</code> traite les autres cas.</li><li>Le <code>switch</code> moderne accepte la forme fléchée : <code>case 1 -&gt; ...</code> (Java 14+).</li><li>Évitez <code>if (x = 5)</code> : c'est une affectation ; comparez avec <code>==</code>.</li></ul><h3>Exemples</h3><h4>if / else if / else</h4><pre><code>int note = 14;
+if (note &gt;= 16) {
+    System.out.println(&quot;Très bien&quot;);
+} else if (note &gt;= 12) {
+    System.out.println(&quot;Bien&quot;);
+} else if (note &gt;= 10) {
+    System.out.println(&quot;Passable&quot;);
+} else {
+    System.out.println(&quot;Ajourné&quot;);
+}</code></pre><p class="out">Résultat : <code>Bien</code></p><h4>switch</h4><pre><code>int jour = 3;
+switch (jour) {
+    case 1: System.out.println(&quot;Lundi&quot;); break;
+    case 2: System.out.println(&quot;Mardi&quot;); break;
+    case 3: System.out.println(&quot;Mercredi&quot;); break;
+    default: System.out.println(&quot;Autre jour&quot;);
+}</code></pre><p class="out">Résultat : <code>Mercredi</code></p><h3>Exercices corrigés</h3><div class="exo"><p><b>Exercice 1 :</b> Lire un entier et dire s'il est positif, négatif ou nul.</p><details><summary>Voir la correction</summary><pre><code>int n = sc.nextInt();
+if (n &gt; 0) System.out.println(&quot;Positif&quot;);
+else if (n &lt; 0) System.out.println(&quot;Négatif&quot;);
+else System.out.println(&quot;Nul&quot;);</code></pre><p>Les trois cas sont exclusifs, d'où les <code>else if</code>.</p></details></div><div class="exo"><p><b>Exercice 2 :</b> Résoudre l'équation ax + b = 0 (a et b lus au clavier).</p><details><summary>Voir la correction</summary><pre><code>if (a != 0) {
+    System.out.println(&quot;x = &quot; + (-b / a));   // a, b de type double
+} else if (b == 0) {
+    System.out.println(&quot;Infinité de solutions&quot;);
+} else {
+    System.out.println(&quot;Aucune solution&quot;);
+}</code></pre><p>Si a = 0, l'équation devient 0x + b = 0 : tout dépend de b.</p></details></div><div class="exo"><p><b>Exercice 3 :</b> Écrire une calculatrice : lire deux nombres et un opérateur (+ - * /).</p><details><summary>Voir la correction</summary><pre><code>char op = sc.next().charAt(0);
+switch (op) {
+    case &#x27;+&#x27;: System.out.println(a + b); break;
+    case &#x27;-&#x27;: System.out.println(a - b); break;
+    case &#x27;*&#x27;: System.out.println(a * b); break;
+    case &#x27;/&#x27;:
+        if (b != 0) System.out.println(a / b);
+        else System.out.println(&quot;Division par zéro&quot;);
+        break;
+    default: System.out.println(&quot;Opérateur inconnu&quot;);
+}</code></pre><p>On protège la division contre b = 0.</p></details></div></section><div class="pager"><a href="04-io.html">← Précédent</a><a href="06-loops.html">Suivant →</a></div></main><footer><span class="offline-note">Mode hors connexion : ouvrez une première fois le site avec Internet, puis utilisez-le depuis le même navigateur.</span><br>© Cours Java POO</footer><script src="js/script.js"></script><script src="js/app.js"></script></body></html>

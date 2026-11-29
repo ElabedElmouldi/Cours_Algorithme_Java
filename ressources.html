@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fiches et cartes mentales Java</title><link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.webmanifest"></head><body><header><h1>Fiches de révision et cartes mentales</h1><p>Synthétiser les notions et imprimer ses supports</p></header><nav><a href="index.html">Accueil</a><a href="module-1.html">Module 1</a><a href="module-2.html">Module 2</a><a href="examens.html">Examens</a></nav><main><section><h2>Carte mentale — Fondamentaux Java</h2><div class="mindmap"><span><b>Java</b></span><span>Syntaxe et main()</span><span>Variables et types</span><span>Opérateurs</span><span>Entrées / sorties</span><span>Conditions</span><span>Boucles</span><span>Tableaux</span></div><h2>Carte mentale — POO</h2><div class="mindmap"><span><b>POO</b></span><span>Classe</span><span>Objet</span><span>Attributs</span><span>Méthodes</span><span>Encapsulation</span><span>Héritage</span><span>Polymorphisme</span><span>Abstraction</span><span>Interfaces</span></div><button onclick="window.print()">Imprimer / enregistrer les fiches en PDF</button><p class="hint">Dans la fenêtre d'impression, choisir « Enregistrer au format PDF » pour obtenir un fichier PDF.</p></section><section><h2>Fiches essentielles</h2><div class="tool-grid"><article class="tool-card"><h3>Structure d'un programme</h3><pre>public class Main {
+  public static void main(String[] args) {
+    System.out.println("Bonjour");
+  }
+}</pre></article><article class="tool-card"><h3>Déclaration d'une classe</h3><pre>class Etudiant {
+  private String nom;
+  public Etudiant(String nom) {
+    this.nom = nom;
+  }
+}</pre></article><article class="tool-card"><h3>Héritage et polymorphisme</h3><pre>class Personne {
+  void afficher() {}
+}
+class Etudiant extends Personne {
+  @Override void afficher() {}
+}</pre></article></div></section></main><footer><span class="offline-note">Mode hors connexion : ouvrez une première fois le site avec Internet, puis utilisez-le depuis le même navigateur.</span><br>Proposé par Elabed Elmouldi</footer><script src="js/app.js"></script></body></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>4. Lecture et écriture</title><link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#145d7b"></head><body><header><h1>☕ Cours Java POO</h1></header><nav><a href="index.html">Accueil</a><a href="module-1.html">Module 1 · Fondamentaux</a><a href="module-2.html">Module 2 · POO</a><a href="simulateurs.html">Simulateurs</a><a href="quiz.html">Quiz</a><a href="organigrammes.html">Organigrammes</a><a href="uml.html">UML</a><a href="exercices.html">Exercices</a><a href="projets.html">Projets</a><a href="examens.html">Examens</a><a href="ressources.html">Ressources</a><a href="espace-etudiant.html">Mon espace</a></nav><main><section id="io"><h2>4. Lecture et écriture</h2><p>L'écriture se fait avec <code>System.out</code> ; la lecture au clavier avec la classe <code>Scanner</code> du package <code>java.util</code>.</p><h3>Cours</h3><ul><li>Écriture : <code>print</code>, <code>println</code>, <code>printf</code> (affichage formaté : <code>%d</code> entier, <code>%f</code> réel, <code>%s</code> chaîne, <code>%.2f</code> deux décimales, <code>%n</code> saut de ligne).</li><li>Lecture : <code>nextInt()</code>, <code>nextDouble()</code>, <code>next()</code> (un mot), <code>nextLine()</code> (une ligne).</li><li>Piège : après <code>nextInt()</code>, appeler <code>nextLine()</code> une fois pour consommer le retour à la ligne restant.</li><li>Importer : <code>import java.util.Scanner;</code> et fermer avec <code>sc.close()</code>.</li></ul><h3>Exemples</h3><h4>Lire et afficher</h4><pre><code>import java.util.Scanner;
+
+public class Saisie {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Votre nom : &quot;);
+        String nom = sc.nextLine();
+        System.out.print(&quot;Votre âge : &quot;);
+        int age = sc.nextInt();
+        System.out.printf(&quot;Bonjour %s, vous avez %d ans.%n&quot;, nom, age);
+        sc.close();
+    }
+}</code></pre><p class="out">Résultat : <code>Bonjour Sana, vous avez 21 ans.</code></p><h3>Exercices corrigés</h3><div class="exo"><p><b>Exercice 1 :</b> Lire le rayon d'un cercle et afficher sa surface avec 2 décimales.</p><details><summary>Voir la correction</summary><pre><code>import java.util.Scanner;
+
+public class Cercle {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Rayon : &quot;);
+        double r = sc.nextDouble();
+        double s = Math.PI * r * r;
+        System.out.printf(&quot;Surface = %.2f%n&quot;, s);
+    }
+}</code></pre><p>Pour r = 2 : <code>Surface = 12.57</code>.</p></details></div><div class="exo"><p><b>Exercice 2 :</b> Lire deux entiers et afficher leur somme, leur produit et leur moyenne.</p><details><summary>Voir la correction</summary><pre><code>Scanner sc = new Scanner(System.in);
+int a = sc.nextInt();
+int b = sc.nextInt();
+System.out.println(&quot;Somme = &quot; + (a + b));
+System.out.println(&quot;Produit = &quot; + (a * b));
+System.out.println(&quot;Moyenne = &quot; + (a + b) / 2.0);</code></pre><p>Diviser par <code>2.0</code> évite la division entière.</p></details></div></section><div class="pager"><a href="03-ops.html">← Précédent</a><a href="05-cond.html">Suivant →</a></div></main><footer><span class="offline-note">Mode hors connexion : ouvrez une première fois le site avec Internet, puis utilisez-le depuis le même navigateur.</span><br>© Cours Java POO</footer><script src="js/script.js"></script><script src="js/app.js"></script></body></html>
