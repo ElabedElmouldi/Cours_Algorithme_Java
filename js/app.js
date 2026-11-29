@@ -1,0 +1,9 @@
+(()=>{
+const KEY='javaPooProgressV2';const get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{"done":[],"scores":{},"name":""}')}catch(e){return {done:[],scores:{},name:''}}};const save=x=>localStorage.setItem(KEY,JSON.stringify(x));
+window.markDone=id=>{let d=get();if(!d.done.includes(id))d.done.push(id);save(d);refreshProgress();};
+window.saveStudentName=n=>{let d=get();d.name=n;save(d)};
+window.refreshProgress=()=>{let d=get(),a=document.querySelectorAll('[data-progress]');a.forEach(x=>{let n=x.querySelector('.progress-fill');if(n)n.style.width=Math.round(d.done.length/11*100)+'%';let t=x.querySelector('.progress-label');if(t)t.textContent=d.done.length+' chapitre(s)/activité(s) validé(s)';});document.querySelectorAll('[data-done]').forEach(x=>{if(d.done.includes(x.dataset.done))x.checked=true;x.addEventListener('change',()=>x.checked?markDone(x.dataset.done):null,{once:true})});};
+window.saveScore=(id,score)=>{let d=get();d.scores[id]=score;save(d)};
+window.getProgress=get;
+document.addEventListener('DOMContentLoaded',()=>{refreshProgress();let n=document.querySelector('#studentDisplayName');if(n){n.value=get().name;n.addEventListener('change',()=>saveStudentName(n.value))}let c=document.querySelector('#copyEditor');if(c)c.onclick=()=>{let t=document.querySelector('#javaEditor');navigator.clipboard?.writeText(t.value).then(()=>alert('Code copié.')).catch(()=>{t.select();document.execCommand('copy')})};let run=document.querySelector('#openCompiler');if(run)run.onclick=()=>{let code=document.querySelector('#javaEditor').value;sessionStorage.setItem('javaPooDraft',code);window.open('https://onecompiler.com/java','_blank','noopener')};if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});});
+})();
